@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101110">
+    <meta name="description" content="HIX TUBE — مساحة سينمائية لاكتشاف الفيديوهات وصنّاعها.">
+    <title>HIX TUBE — شاهد ما يستحق</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./config.js"></script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+        <a class="brand" href="#" data-view="home" aria-label="HIX TUBE — الصفحة الرئيسية">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-name">HIX <b>TUBE</b></span>
+        </a>
+        <div class="sidebar-scroll">
+          <nav class="nav-group" aria-label="الرئيسية">
+            <button class="nav-link active" data-view="home" type="button"><span class="icon-slot" data-icon="home"></span><span data-copy="navHome">الرئيسية</span></button>
+            <button class="nav-link" data-view="trending" type="button"><span class="icon-slot" data-icon="trend"></span><span data-copy="navTrending">الرائج الآن</span></button>
+            <button class="nav-link" data-view="subscriptions" type="button"><span class="icon-slot" data-icon="subs"></span><span data-copy="navSubscriptions">اشتراكاتي</span></button>
+          </nav>
+          <div class="nav-divider"></div>
+          <p class="nav-caption" data-copy="yourSpace">مساحتك</p>
+          <nav class="nav-group" aria-label="مساحتك">
+            <button class="nav-link" data-view="history" type="button"><span class="icon-slot" data-icon="history"></span><span data-copy="navHistory">سجل المشاهدة</span></button>
+            <button class="nav-link" data-view="saved" type="button"><span class="icon-slot" data-icon="bookmark"></span><span data-copy="navSaved">شاهد لاحقاً</span></button>
+            <button class="nav-link" data-view="profile" type="button"><span class="icon-slot" data-icon="user"></span><span data-copy="navProfile">قناتي</span></button>
+          </nav>
+          <div class="sidebar-promo">
+            <span class="promo-orbit"></span>
+            <span class="eyebrow" data-copy="creatorSpace">مساحة المبدعين</span>
+            <strong data-copy="shareYourStory">قصتك تستحق أن تُشاهَد.</strong>
+            <button class="text-button" data-view="upload" type="button"><span data-copy="startPublishing">ابدأ النشر</span><span aria-hidden="true">←</span></button>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span><span data-copy="madeForStories">مصمّم للقصص التي تبقى</span>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebarScrim"></div>
+      <main class="main-shell">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="فتح القائمة" type="button"><span data-icon="menu"></span></button>
+          <a class="brand mobile-brand" href="#" data-view="home" aria-label="HIX TUBE"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">HIX <b>TUBE</b></span></a>
+          <form class="search-bar" id="searchForm" role="search">
+            <span data-icon="search" class="search-icon"></span>
+            <input id="searchInput" type="search" placeholder="ابحث عن فيديو أو قناة..." aria-label="ابحث عن فيديو أو قناة">
+            <kbd>⌘ K</kbd>
+            <button class="search-submit" aria-label="بحث" type="submit"><span data-icon="arrow"></span></button>
+          </form>
+          <div class="topbar-actions">
+            <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع"><span data-icon="sun"></span></button>
+            <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+            <button class="icon-button upload-shortcut" id="uploadShortcut" type="button" aria-label="رفع فيديو"><span data-icon="upload"></span></button>
+            <button class="account-button" id="accountButton" type="button"><span class="account-avatar" id="accountAvatar">H</span><span class="account-label" id="accountLabel">دخول</span></button>
+          </div>
+        </header>
+        <section class="page-content" id="pageContent" aria-live="polite"></section>
+        <footer class="mobile-footer">
+          <button class="mobile-nav active" data-view="home" type="button"><span data-icon="home"></span><span data-copy="navHome">الرئيسية</span></button>
+          <button class="mobile-nav" data-view="trending" type="button"><span data-icon="trend"></span><span data-copy="navTrending">الرائج</span></button>
+          <button class="mobile-nav mobile-create" data-view="upload" type="button"><span data-icon="plus"></span><span data-copy="create">أنشئ</span></button>
+          <button class="mobile-nav" data-view="saved" type="button"><span data-icon="bookmark"></span><span data-copy="navSaved">لاحقاً</span></button>
+          <button class="mobile-nav" data-view="profile" type="button"><span data-icon="user"></span><span data-copy="navProfile">قناتي</span></button>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="modal" id="authDialog">
+      <form class="modal-card auth-card" id="authForm">
+        <button class="modal-close" type="button" data-close-dialog aria-label="إغلاق">×</button>
+        <div class="modal-brand"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">HIX <b>TUBE</b></span></div>
+        <p class="eyebrow" data-copy="welcomeBack">أهلاً بعودتك</p>
+        <h2 data-copy="joinTheStory">انضم إلى الحكاية.</h2>
+        <p class="modal-subtitle" id="authDescription">سجّل الدخول لمتابعة قنواتك وحفظ نشاطك.</p>
+        <div class="auth-fields">
+          <label><span data-copy="email">البريد الإلكتروني</span><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label><span data-copy="password">كلمة المرور</span><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="••••••••"></label>
+        </div>
+        <button class="button button-primary auth-submit" id="authSubmit" type="submit"><span data-copy="signIn">تسجيل الدخول</span><span aria-hidden="true">←</span></button>
+        <button class="text-button auth-mode-toggle" id="authModeToggle" type="button"><span data-copy="needAccount">ليس لديك حساب؟ أنشئ حساباً</span></button>
+        <div class="auth-divider"><span data-copy="or">أو</span></div>
+        <button class="button button-quiet guest-button" id="guestButton" type="button"><span data-copy="continueGuest">المتابعة كزائر للتجربة</span></button>
+        <p class="auth-note" id="authNote"></p>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="profileDialog">
+      <form class="modal-card" id="profileForm">
+        <button class="modal-close" type="button" data-close-dialog aria-label="إغلاق">×</button>
+        <p class="eyebrow" data-copy="navProfile">قناتي</p>
+        <h2 class="profile-dialog-title" data-copy="editProfile">تعديل الملف</h2>
+        <div class="form-fields">
+          <label><span data-copy="name">الاسم</span><input name="display_name" maxlength="60" required></label>
+          <label><span data-copy="about">نبذة</span><textarea name="bio" maxlength="300"></textarea></label>
+          <label><span data-copy="photoUrl">رابط الصورة الشخصية</span><input name="avatar_url" type="url" placeholder="https://..."></label>
+          <button class="button button-primary" type="submit" data-copy="saveChanges">حفظ التعديلات</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal player-modal" id="playerDialog">
+      <div class="modal-card player-card">
+        <button class="modal-close player-close" type="button" data-close-dialog aria-label="إغلاق">×</button>
+        <div class="player-video-wrap"><video id="videoPlayer" controls playsinline preload="metadata"></video></div>
+        <div class="player-info" id="playerInfo"></div>
+        <div class="player-comments" id="playerComments"></div>
+      </div>
+    </dialog>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
