@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شاهد ouss</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23ff0033%22/><path d=%22M25 18l24 14-24 14z%22 fill=%22white%22/></svg>" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="loginScreen" class="login-screen">
+      <form class="login-card" id="loginForm">
+        <div class="brand login-brand">
+          <span class="brand-mark">شاهد</span>
+          <span class="brand-copy">ouss</span>
+        </div>
+        <h1>مرحبًا بك</h1>
+        <p>اكتب اسمك للدخول ومشاركة مشاهدة الفيديوهات</p>
+        <label for="nameInput">اسمك</label>
+        <input id="nameInput" type="text" maxlength="40" autocomplete="name" placeholder="مثال: عثمان" required />
+        <button class="primary-button" type="submit">دخول</button>
+      </form>
+    </div>
+
+    <div id="app" class="app hidden">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="القائمة">☰</button>
+        <a class="brand" href="#" aria-label="شاهد ouss">
+          <span class="brand-mark">شاهد</span>
+          <span class="brand-copy">ouss</span>
+        </a>
+        <form class="search" id="searchForm">
+          <input id="searchInput" type="search" placeholder="بحث" />
+          <button type="submit" aria-label="بحث">⌕</button>
+        </form>
+        <div class="top-actions">
+          <button class="icon-button" id="uploadTopButton" aria-label="رفع فيديو">＋</button>
+          <button class="avatar-button" id="avatarButton" aria-label="الحساب">
+            <span id="avatarInitial">؟</span>
+          </button>
+        </div>
+      </header>
+
+      <aside class="sidebar" id="sidebar">
+        <button class="side-item active" data-view="home"><span>⌂</span><b>الرئيسية</b></button>
+        <button class="side-item" data-view="subscriptions"><span>▶</span><b>الاشتراكات</b></button>
+        <button class="side-item" data-view="liked"><span>♡</span><b>أعجبني</b></button>
+        <button class="side-item" data-view="uploads"><span>⇧</span><b>مقاطعك</b></button>
+        <button class="side-item" data-action="upload"><span>＋</span><b>رفع فيديو</b></button>
+        <hr />
+        <button class="side-item" id="profileSideButton"><span>◉</span><b>حسابك</b></button>
+      </aside>
+
+      <main class="main">
+        <nav class="chips" id="chips">
+          <button class="chip active" data-category="الكل">الكل</button>
+          <button class="chip" data-category="موسيقى">موسيقى</button>
+          <button class="chip" data-category="تعليم">تعليم</button>
+          <button class="chip" data-category="طبخ">طبخ</button>
+          <button class="chip" data-category="طبيعة">طبيعة</button>
+          <button class="chip" data-category="رياضة">رياضة</button>
+          <button class="chip" data-category="سفر">سفر</button>
+          <button class="chip" data-category="عام">عام</button>
+        </nav>
+        <section class="video-grid" id="videoGrid"></section>
+      </main>
+    </div>
+
+    <dialog id="uploadDialog" class="dialog">
+      <form id="uploadForm" class="dialog-card">
+        <div class="dialog-head">
+          <h2>رفع فيديو</h2>
+          <button type="button" class="icon-button" data-close="uploadDialog">×</button>
+        </div>
+        <label for="videoFile">ملف الفيديو</label>
+        <input id="videoFile" type="file" accept="video/*" required />
+        <label for="videoTitle">العنوان</label>
+        <input id="videoTitle" type="text" maxlength="120" required />
+        <label for="videoDescription">الوصف</label>
+        <textarea id="videoDescription" maxlength="500" rows="3"></textarea>
+        <label for="videoCategory">الفئة</label>
+        <select id="videoCategory">
+          <option>عام</option>
+          <option>موسيقى</option>
+          <option>تعليم</option>
+          <option>طبخ</option>
+          <option>طبيعة</option>
+          <option>رياضة</option>
+          <option>سفر</option>
+        </select>
+        <button class="primary-button" type="submit">رفع ومشاركة</button>
+      </form>
+    </dialog>
+
+    <dialog id="profileDialog" class="dialog">
+      <form id="profileForm" class="dialog-card">
+        <div class="dialog-head">
+          <h2>صورة الحساب</h2>
+          <button type="button" class="icon-button" data-close="profileDialog">×</button>
+        </div>
+        <div class="profile-preview" id="profilePreview"><span id="profileInitial">؟</span></div>
+        <label for="avatarFile">اختر صورة</label>
+        <input id="avatarFile" type="file" accept="image/*" />
+        <button class="primary-button" type="submit">حفظ الصورة</button>
+      </form>
+    </dialog>
+
+    <dialog id="playerDialog" class="dialog player-dialog">
+      <div class="player-card">
+        <div class="dialog-head">
+          <h2 id="playerTitle"></h2>
+          <button type="button" class="icon-button" data-close="playerDialog">×</button>
+        </div>
+        <video id="videoPlayer" controls playsinline></video>
+        <div class="player-info">
+          <div>
+            <h3 id="playerDescription"></h3>
+            <p id="playerMeta"></p>
+          </div>
+          <div class="player-actions">
+            <button class="action-button" id="likeButton">♡ إعجاب</button>
+            <button class="action-button" id="subscribeButton">اشتراك</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
